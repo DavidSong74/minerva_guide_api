@@ -1,11 +1,11 @@
 ---
-title: Minerva Guide Api
-emoji: ⚡
+title: Minerva Guide API
+emoji: 🎓
 colorFrom: blue
-colorTo: gray
+colorTo: green
 sdk: docker
+app_port: 7860
 pinned: false
-short_description: Backend
 ---
 
-Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
+FastAPI backend for the Unofficial Guide to Minerva. POST `/ask` with `{"question": "...", "k": 5}`.

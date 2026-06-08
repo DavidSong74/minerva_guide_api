@@ -38,9 +38,15 @@ if not _api_key or _api_key == "your_key_here":
 _client = groq.Groq(api_key=_api_key)
 
 app = FastAPI(title="Unofficial Guide to Minerva — API")
+_default_origins = "http://localhost:5173,http://127.0.0.1:5173"
+_allow_origins = [
+    o.strip()
+    for o in os.getenv("ALLOWED_ORIGINS", _default_origins).split(",")
+    if o.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=_allow_origins,
     allow_methods=["POST"],
     allow_headers=["*"],
 )
